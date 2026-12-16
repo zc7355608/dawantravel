@@ -1,0 +1,21 @@
+# Maven
+target/
+.mvn/
+mvnw
+mvnw.cmd
+*.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

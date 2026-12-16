@@ -1,0 +1,60 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: dawantravel-end
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/dawantravel?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      timeout: 3000ms
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+  sql:
+    init:
+      mode: never
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: AUTO
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+jwt:
+  secret: dawantravel-travel-recommendation-system-jwt-secret-key-please-change-in-production-2026
+  expiration: 604800000
+  header: Authorization
+  prefix: "Bearer "
+
+recommend:
+  user-cf-weight: 0.6
+  item-cf-weight: 0.4
+  similarity-threshold: 0.2
+  user-cf-k: 10
+  personal-list-size: 10
+  similar-list-size: 6
+  guess-list-size: 6
+  hot-list-size: 20
+  diversity-max-per-city: 3
+  diversity-max-per-category: 3
+  cold-start-rating-threshold: 3
+
+logging:
+  level:
+    com.dawantravel: debug
+    org.springframework.security: info
